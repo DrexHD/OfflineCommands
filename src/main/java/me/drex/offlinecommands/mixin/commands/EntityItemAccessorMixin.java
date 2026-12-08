@@ -5,6 +5,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.drex.offlinecommands.OfflineCommands;
 import me.drex.offlinecommands.commands.OfflineEntityArgument;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.ValidationWrapper;
 import net.minecraft.server.commands.item.EntityItemAccessor;
 import net.minecraft.server.commands.item.ItemAccessor;
 import net.minecraft.world.entity.Entity;
@@ -41,7 +42,7 @@ public abstract class EntityItemAccessorMixin {
         method = "setItems",
         at = @At("RETURN")
     )
-    private void saveOfflinePlayer(CommandSourceStack source, SlotSource slotSource, ItemAccessor.SetterFunction<Entity> function, CallbackInfo ci) {
+    private void saveOfflinePlayer(CommandSourceStack source, ValidationWrapper<SlotSource> slotSource, ItemAccessor.SetterFunction<Entity> function, CallbackInfo ci) {
         OfflineCommands.saveEntities(entities);
     }
 

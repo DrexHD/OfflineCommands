@@ -5,6 +5,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.drex.offlinecommands.OfflineCommands;
 import me.drex.offlinecommands.commands.OfflineEntityArgument;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.server.commands.EffectCommands;
 import net.minecraft.world.effect.MobEffect;
@@ -36,7 +37,7 @@ public abstract class EffectCommandsMixin {
         method = "giveEffect",
         at = @At("RETURN")
     )
-    private static void saveOfflinePlayer(CommandSourceStack commandSourceStack, Collection<? extends Entity> collection, Holder<MobEffect> holder, @Nullable Integer integer, int i, boolean bl, CallbackInfoReturnable<Integer> cir) {
+    private static void saveOfflinePlayer(CommandSourceStack commandSourceStack, Collection<? extends Entity> collection, ResourceOrTagArgument.Result<MobEffect> holder, @Nullable Integer integer, int i, boolean bl, CallbackInfoReturnable<Integer> cir) {
         OfflineCommands.saveEntities(collection);
     }
 
@@ -44,7 +45,7 @@ public abstract class EffectCommandsMixin {
         method = "clearEffect",
         at = @At("RETURN")
     )
-    private static void saveOfflinePlayer(CommandSourceStack commandSourceStack, Collection<? extends Entity> collection, Holder<MobEffect> holder, CallbackInfoReturnable<Integer> cir) {
+    private static void saveOfflinePlayer(CommandSourceStack commandSourceStack, Collection<? extends Entity> collection, ResourceOrTagArgument.Result<MobEffect> holder, CallbackInfoReturnable<Integer> cir) {
         OfflineCommands.saveEntities(collection);
     }
 
